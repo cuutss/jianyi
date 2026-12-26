@@ -75,19 +75,23 @@ jobs:
           profile: pixel_6
           script: |
             adb install -r jianyi.apk
+            adb logcat -c
             adb shell am start -n com.xu.jianyi/.MainActivity
             sleep 5
-            adb shell pidof com.xu.jianyi
             adb shell screencap -p /sdcard/jianyi.png
             adb pull /sdcard/jianyi.png jianyi-screenshot.png
-            adb shell dumpsys activity activities | grep -A2 -i "topResumedActivity" || true
+            adb logcat -d > logcat.txt
+            grep -A 30 "FATAL EXCEPTION" logcat.txt || echo "no fatal exception in logcat"
+            adb shell pidof com.xu.jianyi
 
-      - name: Upload screenshot
+      - name: Upload screenshot and logcat
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: emulator-screenshot
-          path: jianyi-screenshot.png
+          path: |
+            jianyi-screenshot.png
+            logcat.txt
           if-no-files-found: ignore
 
   # 打 v* 标签时自动建 Release 并挂上 APK（部署密钥没有 API 权限，
