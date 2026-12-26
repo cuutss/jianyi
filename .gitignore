@@ -1,0 +1,9 @@
+# 本地工具链（JDK / Android SDK，几百 MB，不进仓库）
+tools/
+# 构建产物
+build/
+*.apk
+*.idsig
+# 签名密钥绝不进仓库
+*.keystore
+*.jks
