@@ -17,10 +17,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # 注意：setup-android 默认装的 'tools' 包在新版 cmdline-tools 已被移除，
+      # 必须显式指定 packages，否则 sdkmanager 直接失败
       - uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - name: Build APK
         run: bash build.sh
@@ -50,10 +51,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # 注意：setup-android 默认装的 'tools' 包在新版 cmdline-tools 已被移除，
+      # 必须显式指定 packages，否则 sdkmanager 直接失败
       - uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - name: Build APK
         run: bash build.sh
