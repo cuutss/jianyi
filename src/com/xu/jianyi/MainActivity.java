@@ -451,7 +451,7 @@ public class MainActivity extends Activity {
 
     /** 设置译文，并同步复制/朗读/分享按钮的可用状态。 */
     private void setOutput(String text) {
-        setOutput(text);
+        output.setText(text);
         boolean has = text != null && !text.isEmpty();
         for (Button b : outActionButtons) {
             b.setEnabled(has);
