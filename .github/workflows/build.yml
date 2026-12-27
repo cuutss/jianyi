@@ -80,6 +80,16 @@ jobs:
             sleep 5
             adb shell screencap -p /sdcard/jianyi.png
             adb pull /sdcard/jianyi.png jianyi-screenshot.png
+            adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Good morning, could you tell me where the nearest station is?' -n com.xu.jianyi/.MainActivity
+            sleep 8
+            adb shell screencap -p /sdcard/jianyi2.png
+            adb pull /sdcard/jianyi2.png jianyi-translated.png
+            adb shell cmd uimode night yes
+            adb shell am force-stop com.xu.jianyi
+            adb shell am start -n com.xu.jianyi/.MainActivity
+            sleep 3
+            adb shell screencap -p /sdcard/jianyi3.png
+            adb pull /sdcard/jianyi3.png jianyi-dark.png
             adb logcat -d > logcat.txt
             grep -A 30 "FATAL EXCEPTION" logcat.txt || echo "no fatal exception in logcat"
             adb shell pidof com.xu.jianyi
@@ -91,6 +101,8 @@ jobs:
           name: emulator-screenshot
           path: |
             jianyi-screenshot.png
+            jianyi-translated.png
+            jianyi-dark.png
             logcat.txt
           if-no-files-found: ignore
 
