@@ -1,6 +1,12 @@
 # 简译
 
-中文 / English / 日本語互译的安卓小工具。无广告、无账号、无推送，APK 约 33KB。
+中文 / English / 日本語互译的安卓小工具。无广告、无账号、无推送，APK 约 41KB。
+
+<p>
+  <img src="docs/screenshots/translated.png" width="260" alt="翻译界面" />
+  <img src="docs/screenshots/main.png" width="260" alt="主界面" />
+  <img src="docs/screenshots/dark.png" width="260" alt="深色模式" />
+</p>
 
 ## 功能
 
