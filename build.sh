@@ -26,8 +26,8 @@ echo "== 编译资源 =="
   --manifest AndroidManifest.xml \
   --min-sdk-version 29 \
   --target-sdk-version 34 \
-  --version-code 2 \
-  --version-name 1.0.1 \
+  --version-code 3 \
+  --version-name 1.0.2 \
   "$BUILD/res.zip"
 
 echo "== 编译 Java =="
