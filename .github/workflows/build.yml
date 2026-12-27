@@ -80,8 +80,12 @@ jobs:
             sleep 5
             adb shell screencap -p /sdcard/jianyi.png
             adb pull /sdcard/jianyi.png jianyi-screenshot.png
-            adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Good morning, could you tell me where the nearest station is?' -n com.xu.jianyi/.MainActivity
-            sleep 8
+            adb shell input tap 540 750
+            sleep 1
+            adb shell input text 'Good%smorning,%scould%syou%stell%sme%swhere%sthe%snearest%sstation%sis?'
+            sleep 6
+            adb shell input keyevent 4
+            sleep 2
             adb shell screencap -p /sdcard/jianyi2.png
             adb pull /sdcard/jianyi2.png jianyi-translated.png
             adb shell cmd uimode night yes
