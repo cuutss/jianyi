@@ -224,7 +224,8 @@ public class MainActivity extends Activity {
         b.setBackgroundColor(Color.TRANSPARENT);
         b.setMinHeight(dp(48));
         b.setMinWidth(0);
-        b.setPadding(dp(10), 0, dp(10), 0);
+        b.setMinimumWidth(0);
+        b.setPadding(dp(6), 0, dp(6), 0);
         b.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return b;
@@ -330,6 +331,7 @@ public class MainActivity extends Activity {
         charCount = new TextView(this);
         charCount.setTextSize(12);
         charCount.setTextColor(cMuted);
+        charCount.setPadding(0, 0, dp(4), 0);
         inputTools.addView(charCount);
         inputCard.addView(inputTools);
         root.addView(inputCard);
@@ -371,15 +373,17 @@ public class MainActivity extends Activity {
         share.setOnClickListener(v -> shareOutput());
         outTools.addView(share);
         outActionButtons.add(share);
-        View outSpacer = new View(this);
-        outSpacer.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f));
-        outTools.addView(outSpacer);
         Button retry = smallButton("重译");
         retry.setOnClickListener(v -> {
             lastRequestedKey = "";
             translateNow();
         });
         outTools.addView(retry);
+        // 四个按钮等宽均分，避免最后一个被推到卡片边上
+        for (int i = 0; i < outTools.getChildCount(); i++) {
+            outTools.getChildAt(i).setLayoutParams(new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
         outputCard.addView(outTools);
         root.addView(outputCard);
 
